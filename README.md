@@ -1,174 +1,225 @@
-# Middleware Engineering "Document Oriented Middleware using MongoDB" - Taskdescription
-GIT repository: [https://github.com/ThomasMicheler/DEZSYS_GK_WAREHOUSE_DOM.git](https://github.com/ThomasMicheler/DEZSYS_GK_WAREHOUSE_DOM.git)
+### 1. Dokumentation der 5 CRUD Operationen
 
-## Einführung
+**Create (Erstellen):**
 
-Diese Übung soll helfen die Funktionsweise und Einsatzmöglichkeiten eines dokumentenorientierten dezentralen Systems mit Hilfe des Frameworks Spring Data MongoDB oder einem Framework Ihrer Wahl zu demonstrieren. Die Daten werden in dieser Übung in einem NoSQL Repository gespeichert und verarbeitet.
+```javascript
+test> db.productData.insertOne({warehouseID: "1", productID: "99-999", productName: "Testprodukt", productCategory: "Test", productQuantity: 10})
+{
+    acknowledged: true,
+        insertedId: ObjectId('6a280b67442f665c2d9df8a4')
+}
+```
 
-Es handelt sich um ein Lagerstandort Beispiel, wie in Aufgabe "GK8.1 Spring Data and ORM". Die Daten aller Lagerstandorte sollen in der Zentrale persistiert und in einer NoSQL Datenbank gespeichert werden. Von hier aus koennen die Daten fuer verschiedene Fragestellungen des Betriebes (Management, Einkauf, Vertrieb,...) abgefragt werden.
+**Read (Lesen mit Filter):**
 
-## 1.1 Ziele
+```javascript
+test> db.productData.find({productCategory: "Reinigung"})
+    [
+    {
+        _id: ObjectId('6a280b117978fe7d096f43a5'),
+        warehouseID: '1',
+        productID: '01-221',
+        productName: 'Waschmittel',
+        productCategory: 'Reinigung',
+        productQuantity: 45,
+        _class: 'warehouse.model.ProductData'
+    },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a6'),
+            warehouseID: '1',
+            productID: '01-222',
+            productName: 'Glasreiniger',
+            productCategory: 'Reinigung',
+            productQuantity: 80,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a7'),
+            warehouseID: '1',
+            productID: '01-223',
+            productName: 'Spuelmittel',
+            productCategory: 'Reinigung',
+            productQuantity: 120,
+            _class: 'warehouse.model.ProductData'
+        }
+    ]
+```
 
-Das Ziel dieser Übung ist die Implementierung einer dokumentenorientierten Middleware, die die Daten aller Warenlager zentral in einem entsprechenden Format ablegt.
+**Read All (Alles lesen):**
 
-## 1.2 Voraussetzungen
+```javascript
+test> db.productData.find()
+    [
+    {
+        _id: ObjectId('6a280b117978fe7d096f43a1'),
+        warehouseID: '1',
+        productID: '00-111',
+        productName: 'Apfelsaft',
+        productCategory: 'Getraenk',
+        productQuantity: 100,
+        _class: 'warehouse.model.ProductData'
+    },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a2'),
+            warehouseID: '1',
+            productID: '00-112',
+            productName: 'Orangensaft',
+            productCategory: 'Getraenk',
+            productQuantity: 250,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a3'),
+            warehouseID: '1',
+            productID: '00-113',
+            productName: 'Wasser',
+            productCategory: 'Getraenk',
+            productQuantity: 1000,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a4'),
+            warehouseID: '1',
+            productID: '00-114',
+            productName: 'Cola',
+            productCategory: 'Getraenk',
+            productQuantity: 50,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a5'),
+            warehouseID: '1',
+            productID: '01-221',
+            productName: 'Waschmittel',
+            productCategory: 'Reinigung',
+            productQuantity: 45,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a6'),
+            warehouseID: '1',
+            productID: '01-222',
+            productName: 'Glasreiniger',
+            productCategory: 'Reinigung',
+            productQuantity: 80,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a7'),
+            warehouseID: '1',
+            productID: '01-223',
+            productName: 'Spuelmittel',
+            productCategory: 'Reinigung',
+            productQuantity: 120,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a8'),
+            warehouseID: '1',
+            productID: '02-331',
+            productName: 'Nudeln',
+            productCategory: 'Lebensmittel',
+            productQuantity: 500,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43a9'),
+            warehouseID: '1',
+            productID: '02-332',
+            productName: 'Reis',
+            productCategory: 'Lebensmittel',
+            productQuantity: 300,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b117978fe7d096f43aa'),
+            warehouseID: '1',
+            productID: '02-333',
+            productName: 'Mehl',
+            productCategory: 'Lebensmittel',
+            productQuantity: 400,
+            _class: 'warehouse.model.ProductData'
+        },
+        {
+            _id: ObjectId('6a280b67442f665c2d9df8a4'),
+            warehouseID: '1',
+            productID: '99-999',
+            productName: 'Testprodukt',
+            productCategory: 'Test',
+            productQuantity: 10
+        }
+    ]
+```
 
-* Grundlagen zu JSON & REST
-* Grundlagen Architektur von verteilten Systemen
-* Grundlagen Spring Framework, Spring Boot oae.
-* Grundlagen NoSQL
-* Installation MongoDB
-* Datenstruktur basierend auf der Aufgabenstellung "GK8.1 Spring Data and ORM"
-* Umsetzung eines einfachen Web-Userinterfaces zur Anzeige von Daten
+**Update (Aktualisieren):**
 
+```javascript
+test> db.productData.updateOne({productID: "99-999"}, {$set: {productQuantity: 50}})
+{
+    acknowledged: true,
+        insertedId: null,
+    matchedCount: 1,
+    modifiedCount: 1,
+    upsertedCount: 0
+}
+```
 
-## 1.3 Aufgabenstellung
+**Delete (Löschen):**
 
-Implementieren Sie eine dokumentenorientierte Middleware mit Hilfe von MongoDB, dass Daten über eine REST Schnittstellen empfängt und die Daten des Lagerstandortes in einer MongoDB Datenbank im JSON Format abspeichert. Entwerfen Sie eine geeignet Datenstruktur, um eine kontinuierliche Speicherung der Daten zu gewährleisten.
+```javascript
+test> db.productData.deleteOne({productID: "99-999"})
+{ acknowledged: true, deletedCount: 1 }
+```
 
-Es sollen dabei folgende REST-Funktionen implementiert werden:  
+---
 
-* POST /warehouse: fügt einen neuen Lagerstandort hinzu. 
-* GET /warehouse: abrufen aller Lagerstandorte und deren Lagerbestand  
-* GET /warehouse/{id}: abrufen eines Lagerstandortes id und dessen Lagerbestand  
-* DELETE /warehouse/{id}: löschen eines Lagerstandortes id   
+Hier ist der restliche Teil für deine Dokumentation (kompakt und direkt zum Kopieren):
 
-* POST /product: fügt ein neues Produkt und dessen Lagerbestand zu einem Lagerstandort hinzu
-* GET /product: abrufen aller Produkte/Lagerbestand und deren Lagerstandort
-* GET /product/{id}: abrufen eines Produktes id und dessen Lagerstandorte
-* DELETE /product/{id}: löschen eines Produktes id auf einem Lagerstandort
+### 2. Beantwortung der Protokollfragen (Angabe 1.6)
 
-Das Format und in welchen Zeitabständen die Daten eintreffen wird von Ihnen, als System Architekt, spezifiziert und implementiert.
-
-Die Daten werden in der Zentrale in einem MongoDB Repository gespeichert und können hier zu Kontrollzwecken abgerufen werden (mongo Shell).
-
-## 1.4 Demo Applikation
-
-* Download Docker for MongoDB  
-  `docker pull mongo`  
-
-* Run Docker for MongoDB (using port 27017, name mongo)  
-  `docker run -d -p 27017:27017 --name mongo mongo`  
-
-* Run MongoShell on Docker Instance  
-  `docker exec -it mongo bash`  
-  `mongosh`  
-
-* Execute MongoShell Commands    
-  `show dbs`  
-  `use local`   
-  `db.startup_log.countDocuments();`    
-
-* Accessing Data with MongoDB and Spring  
-  - Build and Run Example  
-	  `gradle clean bootRun`  
-
-  - Check Data in MongoDB.  
-    `docker exec -it mongo bash`
-    `mongosh`
-    `use test`
-    `db.warehouseData.find()`  
-
-## 1.5 Bewertung  
-
-*   Gruppengrösse: 1 Person
-*   Abgabemodus: per Protokoll und Abgabespraech
-*   Grundlagen Anforderungen **"Grundlagen"**
-    * Installation und Konfiguration einer dokumentenorientierten Middleware mit einem Framework Ihrer Wahl und MongoDB
-    * Entwurf und Umsetzung einer entsprechenden JSON Datenstruktur
-    * Speicherung der Daten von nur einem Lagerstandort
-    * Speicherung der Daten in einer MongoDB Datenbank in der Zentrale
-        - mindestens 10 Produkte in 3 Produktkategorien
-    * REST API:
-        - POST /product, GET /product, GET /warehouse
-    * Beantwortung der Fragestellungen   
-    * 5 CRUD Operationen über Mongo Shell
-      Dokumentieren Sie den Mongo Shell Befehl und dessen Ergebnis.
-      Beispiel: ein Produkt hinzufügen, ein Produkt löschen, ein Produkt ändern, ...
-*   Erweiterte Anforderungen **"Erweiterte Grundlagen"**
-    * Erweiterung der Datenstruktur, sodass ein Speicherung der Daten von mehreren Lagerstandorten möglich ist.
-    * REST API: Implementierung der gesamten Schnittstelle, wie in der Angabe beschrieben
-    * Implementieren Sie eine kleine Applikation, dass die Daten generiert und über das REST-Interfaces dieser Übung abspeichert.
-      Dabei werden sowohl Produkte, als auch Lagerstandorte abgelegt.
-*   Erweiterte Anforderungen **"Vertiefung"**
-    * Generieren Testdaten für das Berichtswesen: mind. 300 Produkte in 6 Produktkategorien, 5 Warenhaeuser   
-    * Formulierung 3 sinnvoller Fragestellungen für das Berichtswesen in der Zentrale und deren Abfragen in einer Mongo Shell.
-      Beispiel:
-      Wie ist der Lagerbestand von einem Produkt X über alle Lagerstandorte?
-      Welche Produkte haben einen Lagerbestand von unter 10 Stück über alle Lagerstandorte?
-    * Implementieren Sie eine Schnittstelle zu einer AI Instanz (lokal Ollama, cloud-basiert Gemini), um die Daten zu übertragen und lassen Sie sich zu den 3 Fragestellungen einen Bericht / Grafik von der AI entwerfen. Dokumentieren Sie hier die Anfragen, die Ihre Applikation an die AI Instanz sendet.
-
-## 1.6 Fragestellung für Protokoll
-
-+ Nennen Sie 4 Vorteile eines NoSQL Repository im Gegensatz zu einem relationalen DBMS
-+ Nennen Sie 4 Nachteile eines NoSQL Repository im Gegensatz zu einem relationalen DBMS
-+ Welche Schwierigkeiten ergeben sich bei der Zusammenführung der Daten?
-+ Welche Arten von NoSQL Datenbanken gibt es?
-+ Nennen Sie einen Vertreter für jede Art?
-+ Beschreiben Sie die Abkürzungen CA, CP und AP in Bezug auf das CAP Theorem
-+ Mit welchem Befehl koennen Sie den Lagerstand eines Produktes aller Lagerstandorte anzeigen.
-+ Mit welchem Befehl koennen Sie den Lagerstand eines Produktes eines bestimmten Lagerstandortes anzeigen.
-
-## 1.7 Links und Dokumente
-* [Was bedeutet NoSQL](https://www.oracle.com/at/database/nosql/what-is-nosql)
-* [Accessing Data with MongoDB](https://spring.io/guides/gs/accessing-data-mongodb/)
-* [MongoDB Installation](https://docs.mongodb.com/manual/administration/install-community/)
-* [mongo Shell Quick Reference](https://docs.mongodb.com/manual/reference/mongo-shell/)
-* [mongo Shell Query Reference](https://www.mongodb.com/docs/manual/tutorial/query-embedded-documents/)
-* [Grundlagen Spring Framework](https://spring.io/)
-* [Spring Boot](https://spring.io/guides/gs/spring-boot/)
-* [Spring Data MongoDB](https://spring.io/projects/spring-data-mongodb)
-* [Spring RESTful Web Service](https://spring.io/guides/gs/rest-service/#use-maven)
-* NoSQL Introduction
-  - [NoSQL on w3resource](https://www.w3resource.com/mongodb/nosql.php)  
-  - [Introduction to NoSQL Database](https://www.edureka.co/blog/introduction-to-nosql-database/)  
-  - [NoSQL im Überblick](https://www.heise.de/ct/artikel/NoSQL-im-Ueberblick-1012483.html)  
-  - [Introduction to NoSQL Databases on YouTube ](https://www.youtube.com/watch?v=2yQ9TGFpDuM)  
-
-
-## 1.8 Mongo Shell Abfragen  
-  
-Link to [Mongo Shell Query and Projection Operators](https://docs.mongodb.com/manual/reference/operator/query/)
-
-Den Demo-Abfragen liegt folgende Datenstruktur zu Grunde:   
-   `{  `  
-   `    warehouseID: '1',   `   
-   `    warehouseName: 'Linz Bahnhof',   `   
-   `   timestamp: '2022-01-02 01:00:00',   `   
-   `    warehousePostalCode: 4010,`    
-   `   warehouseCity: 'Linz',`   
-   `   warehouseCountrz: 'Austria',`   
-   `   productData: [`  
-   `      { productID: '00-443175', productName: 'Bio Orangensaft Sonne', productQuantity: 2500 },`    
-   `      { productID: '00-871895', productName: 'Bio Apfelsaft Gold', productQuantity: 3420 },`    
-   `      { productID: '01-926885', productName: 'Ariel Waschmittel Color', productQuantity: 478 },`     
-   `   ]`   
-    `}`
-  
-* Filtern nach dem Lagerstandort 1    
-`db.productData.find( { 
-	"warehouseID": "1"
-} )`
+* **4 Vorteile NoSQL gegenüber RDBMS:**
+1. Horizontale Skalierbarkeit (einfaches Hinzufügen von Servern).
+2. Flexibles Schema (Datenstrukturen können sich leicht ändern).
+3. Hohe Performance bei sehr großen Datenmengen (Big Data).
+4. Ideal für unstrukturierte/semi-strukturierte Daten (z. B. JSON).
 
 
-* Filtern nach Lagerstandort 1 und dem Produkt mit dem Namen "Bio Apfelsaft Gold"  
-`db.productData.find( { 
-	"warehouseID": "1",
-        "productName": "Bio Apfelsaft Gold"
-} )`
+* **4 Nachteile NoSQL gegenüber RDBMS:**
+1. Fehlende Standardisierung (jede DB hat eigene Befehle, kein Standard-SQL).
+2. Meist keine strikten ACID-Garantien (oft nur "Eventual Consistency").
+3. Komplexe Joins über mehrere Sammlungen (Tabellen) sind schwierig.
+4. Geringeres Ökosystem an etablierten Tools im Vergleich zu klassischen SQL-DBs.
 
-* Filtern nach allen Produkten, die einen Lagerbestand unter 500 Stueck haben.  
-`db.productData.find( { 
-	"productQuantity": { $lte: 500 }
-} )`
 
-* Filtern nach Lagerstandort 1 und einem Lagerbestand unter 500 Stueck haben.  
-`db.productData.find( { 
-    "warehouseID": "1",
-    "productQuantity": { $lte: 500 }
-} )`
+* **Schwierigkeiten bei der Zusammenführung der Daten:**
+* Netzwerkausfälle/Latenzen bei der Datenübertragung aus dezentralen Standorten.
+* Konfliktauflösung (Was passiert bei gleichzeitigen Änderungen am selben Datensatz?).
+* Unterschiedliche Datenstrukturen oder fehlende Felder in den Dokumenten.
 
-* Filtern nach allen Produkten der Produktkategorien.  
-`db.productData.find( { 
-     productCategory: { $in: [ "Waschmittel", "Getraenk" ] } 
-} )`
+
+* **Arten von NoSQL Datenbanken & Vertreter:**
+1. **Document-oriented:** MongoDB
+2. **Key-Value Store:** Redis
+3. **Column-family Store:** Apache Cassandra
+4. **Graph Database:** Neo4j
+
+
+* **CAP Theorem (CA, CP, AP):**
+* **C** (Consistency): Alle Clients sehen stets dieselben Daten.
+* **A** (Availability): Das System antwortet immer auf Anfragen.
+* **P** (Partition Tolerance): Das System arbeitet trotz Netzwerkunterbrechungen weiter.
+* *CA:* Konsistent und verfügbar (bricht bei Netzwerkfehlern ab).
+* *CP:* Konsistent bei Netzwerkfehlern (sperrt Knoten, also nicht komplett verfügbar).
+* *AP:* Hochverfügbar bei Netzwerkfehlern (Daten können kurzzeitig asynchron/veraltet sein).
+
+
+* **Befehl: Lagerstand eines Produktes (alle Lagerstandorte):**
+```javascript
+db.productData.aggregate([ { $match: { productID: "01-221" } }, { $group: { _id: "$productID", totalQuantity: { $sum: "$productQuantity" } } } ])
+```
+
+
+* **Befehl: Lagerstand eines Produktes (bestimmter Lagerstandort):**
+```javascript
+db.productData.find({ productID: "01-221", warehouseID: "1" }, { productQuantity: 1, _id: 0 })
+```

@@ -18,49 +18,27 @@ public class Application implements CommandLineRunner {
 		SpringApplication.run(Application.class, args);
 	}
 
-	@Override
-	public void run(String... args) throws Exception {
+    @Override
+    public void run(String... args) throws Exception {
+        repository.deleteAll();
 
-		// Initialize product data repository
-		repository.deleteAll();
+        // lager 1, category: Getraenke
+        repository.save(new ProductData("1","00-111","Apfelsaft","Getraenk", 100));
+        repository.save(new ProductData("1","00-112","Orangensaft","Getraenk", 250));
+        repository.save(new ProductData("1","00-113","Wasser","Getraenk", 1000));
+        repository.save(new ProductData("1","00-114","Cola","Getraenk", 50));
 
-		// save a couple of product data
-		repository.save(new ProductData("1","00-443175","Bio Orangensaft Sonne","Getraenk", 2500));
-		repository.save(new ProductData("1","00-871895","Bio Apfelsaft Gold","Getraenk", 3420));
-		repository.save(new ProductData("1","01-926885","Ariel Waschmittel Color","Waschmittel", 478));
-		repository.save(new ProductData("1","02-234811","Mampfi Katzenfutter Rind","Tierfutter", 1324));
-		repository.save(new ProductData("2","03-893173","Saugstauberbeutel Ingres","Reinigung", 7390));
-		System.out.println();
+        // lager 1, category: Reinigung
+        repository.save(new ProductData("1","01-221","Waschmittel","Reinigung", 45));
+        repository.save(new ProductData("1","01-222","Glasreiniger","Reinigung", 80));
+        repository.save(new ProductData("1","01-223","Spuelmittel","Reinigung", 120));
 
-		// fetch all products
-		System.out.println("ProductData found with findAll():");
-		System.out.println("-------------------------------");
-		for (ProductData productdata : repository.findAll()) {
-			System.out.println(productdata);
-		}
-		System.out.println();
+        // lager 1, category: Lebensmittel
+        repository.save(new ProductData("1","02-331","Nudeln","Lebensmittel", 500));
+        repository.save(new ProductData("1","02-332","Reis","Lebensmittel", 300));
+        repository.save(new ProductData("1","02-333","Mehl","Lebensmittel", 400));
 
-		// Fetch single product
-		System.out.println("Record(s) found with ProductID(\"00-871895\"):");
-		System.out.println("--------------------------------");
-		System.out.println(repository.findByProductID("00-871895"));
-		System.out.println();
-
-		// Fetch all products of Warehouse 1
-		System.out.println("Record(s) found with findByWarehouseID(\"1\"):");
-		System.out.println("--------------------------------");
-		for (ProductData productdata : repository.findByWarehouseID("1")) {
-			System.out.println(productdata);
-		}
-		System.out.println();
-
-		// Fetch all products of Warehouse 2
-		System.out.println("Record(s) found with findByWarehouseID(\"2\"):");
-		System.out.println("--------------------------------");
-		for (ProductData productdata : repository.findByWarehouseID("2")) {
-			System.out.println(productdata);
-		}
-
-	}
+        System.out.println("10 Produkte erfolgreich initialisiert.");
+    }
 
 }
